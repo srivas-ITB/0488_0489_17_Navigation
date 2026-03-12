@@ -1,6 +1,9 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    // Navigation
+    alias(libs.plugins.jetbrains.kotlin.serialization)
+
 }
 
 val bundleId = "com.example.app17_Navigation"
@@ -61,7 +64,13 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     implementation("androidx.constraintlayout:constraintlayout-compose:1.1.1")
     implementation("androidx.compose.material:material-icons-extended")
+    //Splash
     implementation(libs.androidx.core.splashscreen)
+    //Navigation
+    implementation(libs.androidx.navigation3.ui)
+    implementation(libs.androidx.navigation3.runtime)
+    implementation(libs.kotlinx.serialization.core)
+
 
 
 }

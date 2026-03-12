@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.example.app17_Navigation.navigation.NavigationWrapper
 import com.example.app17_Navigation.ui.theme.MyApp_Theme
 
 
@@ -34,28 +35,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MyApp_Theme() {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    MyExample(modifier = Modifier.padding( innerPadding))
-                }
+                NavigationWrapper()
             }
         }
     }
 }
-
-@Composable
-fun MyExample(modifier: Modifier = Modifier) {
-    Column(
-        Modifier.fillMaxSize().verticalScroll( rememberScrollState()),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-
-        Spacer(modifier = Modifier.padding(10.dp))
-        Text("Un cop mostrat l'SplashScreen, s'engega l'aplicació")
-
-
-        Spacer(modifier = Modifier.padding(10.dp))
-        Text("--------")
-    }
-}
-
